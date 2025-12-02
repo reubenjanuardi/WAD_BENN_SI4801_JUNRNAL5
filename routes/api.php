@@ -15,7 +15,8 @@ use App\Http\Controllers\AuthController;
  * =============1================
  * unprotected routes for user registration and login
  */
-
+Route::post('/register', [AuthController::class, 'logout']);
+Route::post('/login', [AuthController::class, 'login']);
 
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -23,12 +24,15 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============2================
      * user logout route
      */
-
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/user', function (Request $request){
+        return $request->user();
+    });
     /**
      * ============4================
      * bluray API routes
      */
-
+    
     /**
      * ============5================
      * dvd API routes
