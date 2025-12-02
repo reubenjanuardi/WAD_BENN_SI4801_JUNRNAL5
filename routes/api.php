@@ -15,7 +15,8 @@ use App\Http\Controllers\AuthController;
  * =============1================
  * unprotected routes for user registration and login
  */
-
+Route::post('/register', [VhsController::class,'register']);
+Route::post('/login', [VhsController::class,'login']);
 
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -23,7 +24,10 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============2================
      * user logout route
      */
-
+Route::post('/logout', [VhsController::class,'logout']);
+Route::get('/user', function(Request $request){
+    return $request->user();
+});
     /**
      * ============4================
      * bluray API routes
@@ -44,7 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * ============7================
      * vhs API routes
      */
-
+Route::VhsResource('vhs', VhsController::class);
     /**
      * ============8================
      * vinyl API routes

@@ -13,42 +13,32 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        /**
-         * ==========1===========
-         * Validate incoming registration data
-         */
         $validator = Validator::make($request->all(), [
-            // the request body are name, email and password
-
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
-                // message=>
-                // errors=>
-
+                'message' => 'Please check your input',
+                'errors' => $validator->errors()
             ], 422);
         }
 
-        /**
-         * =========2===========
-         * Create new user and generate API token
-         */
         $user = User::create([
-1
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
         ]);
 
-        // $token = ....
+        $token = $user->createToken('api-token')->plainTextToken;
 
-        /**
-         * =========3===========
-         * Return success response with user data and token
-         */
         return response()->json([
             'message' => 'Registration successful',
             'data' => [
-                // 'user' => ....,
-                // 'token' => ....
+                'user' => $user,
+                'token' => $token
             ]
         ], 201);
     }
@@ -56,47 +46,43 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        /**
-         * =========4===========
-         * Validate incoming login data
-         */
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'message' => 'Please check your credentials',
+                'errors' => $validator->errors()
+            ], 422);
+        }
+
         if (!Auth::attempt($request->only('email', 'password'))) {
             return response()->json([
                 'message' => 'Invalid login credentials'
             ], 401);
         }
-        /**
-         * =========5===========
-         * Generate API token for authenticated user
-         */
-        // $user = ....
-        // $token = ....
 
-        /**
-         * =========6===========
-         * Return success response with user data and token
-         */
+        $user = $request->user();
+        $token = $user->createToken('api-token')->plainTextToken;
+
         return response()->json([
             'message' => 'Login successful',
             'data' => [
-                // 'user' => ....,
-                // 'token' => ....
+                'user' => $user,
+                'token' => $token
             ]
         ], 200);
     }
 
     public function logout(Request $request)
     {
-        /**
-         * =========7===========
-         * Revoke the token that was used to authenticate the current request
-         */
+        $token = $request->user()?->currentAccessToken();
+        if ($token) {
+            $token->delete();
+        }
 
-
-        /**
-         * =========8===========
-         * Return success response
-         */
         return response()->json([
             'message' => 'Successfully logged out'
         ], 200);

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Directory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,6 +16,9 @@ class Vhs extends Model
      */
     protected $table = 'vhss';
     protected $fillable = [
+        'title',
+        'directory',
+        'year',
 
     ];
 
