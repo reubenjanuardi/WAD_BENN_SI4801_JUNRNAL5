@@ -15,7 +15,7 @@ use App\Http\Controllers\AuthController;
  * =============1================
  * unprotected routes for user registration and login
  */
-
+Route::apiResource('vinyl', VinylController::class);
 
 
 Route::middleware('auth:sanctum')->group(function () {
