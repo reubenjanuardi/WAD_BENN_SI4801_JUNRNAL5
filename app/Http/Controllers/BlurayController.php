@@ -16,10 +16,10 @@ class BlurayController extends Controller
     public function index()
     {
         // ambil semua data bluray
-        // $blurays = ....
+        $blurays = blurays::all();
 
         // return koleksi bluray
-        // return ....
+        return BlurayResource::collection($blurays);
     }
 
     /**
@@ -30,22 +30,26 @@ class BlurayController extends Controller
     {
         // Request body berisi title, director dan year
         $validator = Validator::make($request->all(), [
-            
+            'title' => 'required|string|max:255',
+            'director' => 'required|string|max:255', 
+            'year' => 'required|year|min:0'
         ]);
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
-                // 'errors' => ....
+                'success' => false,
+                'errors' => $validator->errors()
             ], 422);
         }
 
         // Buat data bluray
-        // $bluray = ....
+        $bluray = Bluray::create($validator->validated());
 
         // return bluray yang dibuat sebagai resource
-        // return ....
-
+        return (new BlurayResource($bluray))
+                -> additional(['message' => 'Bluray created successfully'])
+                -> response()
+                -> setStatusCode(201);
     }
 
     /**
@@ -55,17 +59,17 @@ class BlurayController extends Controller
     public function show(string $id)
     {
         // Cari data bluray berdasarkan ID
-        // $bluray = ....
+        $bluray = Bluray::find($id);
 
         if (!$bluray) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+                'success' => false,
+                'message' => 'Bluray not found'
             ], 404);
         }
 
         // return bluray sebagai resource
-        // return ....
+        return new BlurayResource($bluray);
     }
 
     /**
@@ -76,32 +80,37 @@ class BlurayController extends Controller
     {
         // Request body berisi title, director dan year
         $validator = Validator::make($request->all(), [
-            
+            'title' => 'required|string|max:255',
+            'director' => 'required|string|max:255', 
+            'year' => 'required|year|min:0' 
         ]);
 
         // Cari data bluray berdasarkan ID
-        // $bluray = ....
+        $bluray = Bluray::find($id);
 
         if (!$bluray) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+                'success' => false,
+                'message' => 'Please check your request'
             ], 404);
         }
 
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
-                // 'errors' => ....
+                'success' => false,
+                'errors' => $validator->errors()
             ], 422);
         }
 
         // Update data bluray
-        // $bluray->....
+        $bluray->update($validator->validated());
 
         // return bluray yang diupdate sebagai resource
-        // return ....
+        return (new BlurayResource($bluray))
+                -> additional(['massage' => 'Bluray updated successfully'])
+                -> response()
+                -> setStatusCode(200);
     }
 
     /**
@@ -111,19 +120,19 @@ class BlurayController extends Controller
     public function destroy(string $id)
     {
         // Cari data bluray berdasarkan ID
-        // $bluray = ....
+        $bluray = Bluray::find($id);
 
         if (!$bluray) {
             return response()->json([
-                // 'success' => false,
-                // 'message' => ....
+                'success' => false,
+                'message' => 'Bluray not found'
             ], 404);
         }
 
         // Hapus data bluray
-        // $bluray->....
+        $bluray-> delete();
 
         // return message sukses
-        // return ....
+        return response() -> json (['message' => 'Bluray deleted successfully'], 200);
     }
 }
