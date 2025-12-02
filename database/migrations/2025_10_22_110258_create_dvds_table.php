@@ -14,10 +14,14 @@ return new class extends Migration
         /**
          * ===========1============
          * Define the table name and its attributes/columns and their data types
-         * id, title, director, year, timestamps
+         * id, title = string, director = string, year = string, created_at, updated_at 
          */
         Schema::create('dvds', function (Blueprint $table) {
-
+            $table->id();
+            $table->string('title');
+            $table->string('director');
+            $table->string('year');
+            $table->timestamps();
         });
     }
 
