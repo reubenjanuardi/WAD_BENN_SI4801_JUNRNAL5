@@ -17,9 +17,14 @@ class CassetteController extends Controller
     {
         // ambil semua data cassette
         // $cassettes = ....
+        $cassettes =cassettes::all();
+        return $cassettes::collection($cassettes);
 
         // return koleksi cassette
         // return ....
+        return $cassettes::collection($cassettes);
+            
+        }
     }
 
     /**
@@ -30,13 +35,17 @@ class CassetteController extends Controller
     {
         // Request body berisi title, artist dan year
         $validator = Validator::make($request->all(), [
-            
+              $validator = Validator::make($request->all()
+        'title' =>'required|string|',
+        'artist' =>'required|string|',
+        'year' => 'required|int|'
+
         ]);
 
         if ($validator->fails()) {
             return response()->json([
-                // 'success' => false,
-                // 'errors' => ....
+                'success' => 'false',
+                'errors' => $validator->errors()
             ], 422);
         }
 
@@ -81,9 +90,9 @@ class CassetteController extends Controller
 
         // Cari data cassette berdasarkan ID
         // $cassette = ....
-
+        $cassette = cassette::($id);
         if (!$cassette) {
-            return response()->json([
+            return response()->json(['message'=>'cassete tidakd tersedia'
                 // 'success' => false,
                 // 'message' => ....
             ], 404);
